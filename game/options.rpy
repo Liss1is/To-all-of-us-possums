@@ -37,7 +37,7 @@ define gui.about = _p("""
 ## постройке дистрибутивов. Оно должно содержать текст формата ASCII и не должно
 ## содержать пробелы, двоеточия и точки с запятой.
 
-define build.name = "Forest_Pipotam_Team"
+define build.name = "To_all_of_us_possums"
 
 
 ## Звуки и музыка ##############################################################
@@ -48,7 +48,12 @@ define build.name = "Forest_Pipotam_Team"
 
 define config.has_sound = True
 define config.has_music = True
-define config.has_voice = True
+define config.has_voice = False
+
+init python:
+    renpy.music.register_channel("ambient", mixer="sfx", loop=True)
+init python:
+    renpy.music.register_channel("run_sound", mixer="sfx", loop=False)
 
 
 ## Чтобы разрешить игроку тестировать громкость на звуковом или голосовом
@@ -75,7 +80,6 @@ define config.has_voice = True
 
 define config.enter_transition = dissolve
 define config.exit_transition = dissolve
-
 
 ## Переход между экранами игрового меню.
 
@@ -121,13 +125,13 @@ define config.window_hide_transition = Dissolve(.2)
 ## в то время как любая другая цифра — это количество символов, печатаемых в
 ## секунду.
 
-default preferences.text_cps = 40
+default preferences.text_cps = 30
 
 
 ## Стандартная задержка авточтения. Большие значения означают долгие ожидания, а
 ## от 0 до 30 — вполне допустимый диапазон.
 
-default preferences.afm_time = 15
+default preferences.afm_time = 3
 
 
 ## Директория сохранений #######################################################
