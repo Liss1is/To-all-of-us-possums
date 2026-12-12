@@ -23,6 +23,58 @@ transform my_character_left:
     yalign 1.0
     yoffset 250
 
+screen quote_screen(text_to_show):
+    add Solid("#000000aa") 
+    
+    frame:
+        xalign 0.5
+        yalign 0.5
+        xsize 1000
+        ysize 500
+        
+        background Solid("#000000cc") 
+        padding (60, 60)
+        text "[text_to_show]" size 30 color "#ffffff" text_align 0.5 xalign 0.5 yalign 0.5
+
+init python:
+    glossary_terms = {
+        "Чай": "Удивительно, но факт!!! Он пьёт только зелёный чай, потому-что чёрный чай Я забраковала. Я пью только зелёный",
+    }
+
+    def hyperlink_handler(value):
+        if value.startswith("term:"):
+            term_key = value.split(":", 1)[1]
+            definition = glossary_terms.get(term_key, "Определение не найдено.")
+            renpy.show_screen("footnote_popup", title=term_key.capitalize(), text=definition)
+            renpy.restart_interaction()
+    config.hyperlink_handlers["term"] = lambda arg: hyperlink_handler("term:" + arg)
+
+style hyperlink_text:
+    color "#ffd700"          # Золотистый цвет слова
+    hover_color "#ffffff"    # Белый при наведении
+    underline False           # Подчеркивание
+
+
+screen footnote_popup(title, text):
+    modal True
+    zorder 100
+    button:
+        xfill True
+        yfill True
+        action Hide("footnote_popup")
+    frame:
+        xalign 0.5
+        yalign 0.4
+        xmaximum 600
+        padding (30, 25)
+        background "#000000aa"
+        vbox:
+            spacing 12
+            text "[title]" size 32 color "#ffd700" bold True
+            text "[text]" size 24 color "#ffffff"
+            null height 10
+            text "(Нажмите в любое место, чтобы закрыть)" size 18 color "#aaaaaa" xalign 0.5
+
 define e = Character('Элиас', color="#8A8C5A")
 define f = Character('Финто', color="#c8ffc8")
 define b = Character('Бьёрн', color="#7481BE") 
@@ -173,7 +225,11 @@ label start:
 
     scene 5_9_vecher_sboky with Dissolve(0.7)
     play music "audio/The Summer - Balmorhea.mp3" volume 0.1 fadein 1.0 loop
-    "Он взошёл к Творцу, и воззвал к нему Творец с горы, свою истину поведать народу. И сошёл Он к народу и пересказал ему."
+    window hide
+    show screen quote_screen("Он взошёл к Творцу, и воззвал к нему Творец с горы, свою истину поведать народу. И сошёл Он к народу и пересказал ему.") with Dissolve(0.7)
+    pause
+    hide screen quote_screen with Dissolve(0.7)
+    window show
 
     play sound "floor_creak.mp3" volume 2.0 fadein 1.0
     queue sound "<silence 1.0>"
@@ -371,7 +427,13 @@ label start:
     scene black_square with Dissolve(0.7)
     stop music fadeout 2.0
     "..."
-    "Творец говорит однажды и, если того не заметят, в другой раз: во сне, в ночном видении, когда сон находит на людей, во время дремоты на ложе. Тогда Он открывает у человека ухо и запечатлевает Свое наставление, чтобы отвести человека от задуманного дела и удалить от него гордость, чтобы отвести душу его от пропасти и жизнь его от поражения мечом"
+
+    window hide
+    show screen quote_screen("Творец говорит однажды и, если того не заметят, в другой раз: во сне, в ночном видении, когда сон находит на людей, во время дремоты на ложе. Тогда Он открывает у человека ухо и запечатлевает Свое наставление, чтобы отвести человека от задуманного дела и удалить от него гордость, чтобы отвести душу его от пропасти и жизнь его от поражения мечом") with Dissolve(0.7)
+    pause
+    hide screen quote_screen with Dissolve(0.7)
+    window show
+    
     "..."
     "Гиблая, водянистая тьма. Всë, что находится вокруг не может достать до тебя, и ты достать до чего-то не можешь. Недвижимо находишься в этой пустоте. И ничто не ощущается реальным."
     "Дороги. Длинные и пустые. Дороги..."
@@ -560,7 +622,7 @@ label start:
     show smilemorning at my_character_left with dissolve
     b "Надеюсь ты пьёшь зелёный чай."
     e "Удивительно."
-    e "Только его и пью."
+    e "{a=term:Чай}Только его и пью{/a}."
     "Обронил я вполголоса, попутно добавляя мёд. Как-то проморгал момент появления в руках ложки."
     b "Зарублю себе на носу."
     "Иронично, ведь нос у Бьёрна действительно изрублен."
@@ -604,7 +666,13 @@ label start:
 
             show looksawaymorning at my_character_left
             "Может он подумает, что я умер."
-            "Is he man or is he spider?"
+
+            window hide
+            show screen quote_screen("Is he man or is he spider?") with Dissolve(0.7)
+            pause
+            hide screen quote_screen with Dissolve(0.7)
+            window show
+            
             "Хорошие манеры не означают безопасность. Не означают, что он не вмажет мне, если я его огорчу."
             hide looksawaymorning Dissolve(0.8)
 
