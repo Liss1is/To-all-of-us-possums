@@ -144,7 +144,8 @@ style namebox:
     ypos gui.name_ypos
     ysize gui.namebox_height
 
-    background Frame("gui/namebox.png", gui.namebox_borders, tile=gui.namebox_tile, xalign=gui.name_xalign)
+    background None
+    #background Frame("gui/namebox.png", gui.namebox_borders, tile=gui.namebox_tile, xalign=gui.name_xalign)
     padding gui.namebox_borders.padding
 
 style say_label:
@@ -289,48 +290,48 @@ style quick_button_text:
 
 screen navigation():
 
-    vbox:
-        style_prefix "navigation"
+    style_prefix "navigation"
 
-        xpos gui.navigation_xpos
-        yalign 0.5
+    # Если мы в главном меню (при запуске игры)
+    if main_menu:
+        textbutton _("Начать") action Start() text_size 60 text_color "#ae9d84ff" text_hover_color "#d4af37":
+            xpos 220
+            ypos 115
+        
+        textbutton _("Загрузить") action ShowMenu("load") text_size 60 text_color "#ae9d84ff" text_hover_color "#d4af37":
+            xpos 220
+            ypos 330
+        
+        textbutton _("Настройки") action ShowMenu("preferences") text_size 60 text_color "#ae9d84ff" text_hover_color "#d4af37":
+            xpos 220
+            ypos 550
+        
+        textbutton _("Выход") action Quit(confirm=False) text_size 60 text_color "#ae9d84ff" text_hover_color "#d4af37":
+            xpos 260
+            ypos 890
 
-        spacing gui.navigation_spacing
+    # Если мы в игре (нажали Esc)
+    else:
+        vbox:
+            xpos 60
+            yalign 0.5
+            spacing 15
 
-        if main_menu:
+            textbutton _("История") action ShowMenu("history") text_font "fonts/Flanker_Griffo_Italic_Bold.otf" text_color "#181616cc" text_hover_color "#d4af37" text_size 38
+            textbutton _("Сохранить") action ShowMenu("save") text_font "fonts/Flanker_Griffo_Italic_Bold.otf" text_color "#181616cc" text_hover_color "#d4af37" text_size 38
+            textbutton _("Загрузить") action ShowMenu("load") text_font "fonts/Flanker_Griffo_Italic_Bold.otf" text_color "#181616cc" text_hover_color "#d4af37" text_size 38
+            textbutton _("Настройки") action ShowMenu("preferences") text_font "fonts/Flanker_Griffo_Italic_Bold.otf" text_color "#181616cc" text_hover_color "#d4af37" text_size 38
+            textbutton _("Главное меню") action MainMenu() text_font "fonts/Flanker_Griffo_Italic_Bold.otf" text_color "#181616cc" text_hover_color "#d4af37" text_size 38
+            textbutton _("Об игре") action ShowMenu("about") text_font "fonts/Flanker_Griffo_Italic_Bold.otf" text_color "#181616cc" text_hover_color "#d4af37" text_size 38
+            textbutton _("Помощь") action ShowMenu("help") text_font "fonts/Flanker_Griffo_Italic_Bold.otf" text_color "#181616cc" text_hover_color "#d4af37" text_size 38
 
-            textbutton _("Начать") action Start()
-
-        else:
-
-            textbutton _("История") action ShowMenu("history")
-
-            textbutton _("Сохранить") action ShowMenu("save")
-
-        textbutton _("Загрузить") action ShowMenu("load")
-
-        textbutton _("Настройки") action ShowMenu("preferences")
-
-        if _in_replay:
-
-            textbutton _("Завершить повтор") action EndReplay(confirm=True)
-
-        elif not main_menu:
-
-            textbutton _("Главное меню") action MainMenu()
-
-        textbutton _("Об игре") action ShowMenu("about")
-
-        if renpy.variant("pc") or (renpy.variant("web") and not renpy.variant("mobile")):
-
-            ## Помощь не необходима и не относится к мобильным устройствам.
-            textbutton _("Помощь") action ShowMenu("help")
-
-        if renpy.variant("pc"):
-
-            ## Кнопка выхода блокирована в iOS и не нужна на Android и в веб-
-            ## версии.
-            textbutton _("Выход") action Quit(confirm=not main_menu)
+            if renpy.variant("pc"):
+                textbutton _("Выход") action Quit(confirm=not main_menu) text_font "fonts/Flanker_Griffo_Italic_Bold.otf" text_color "#181616cc" text_hover_color "#d4af37" text_size 38
+        
+        # В меню Esc кнопка выхода обычно не нужна, но если нужна - оставь
+        # textbutton _("Выход") action Quit(confirm=False):
+        #     xpos 200
+        #     ypos 600
 
 
 style navigation_button is gui_button
@@ -342,6 +343,8 @@ style navigation_button:
 
 style navigation_button_text:
     properties gui.text_properties("navigation_button")
+    color "#3b2313"          # Темно-коричневый
+    hover_color "#d4af37"    # Золотистый при наведении
 
 
 ## Экран главного меню #########################################################
@@ -474,12 +477,17 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
 
                     transclude
 
-    use navigation
+    ## ВОТ ЗДЕСЬ НУЖНО ИЗМЕНИТЬ:
+    if not main_menu:
+        use navigation
 
     textbutton _("Вернуться"):
         style "return_button"
-
         action Return()
+        text_font "fonts/Flanker_Griffo_Italic_Bold.otf"
+        text_color "#181616cc"
+        text_hover_color "#d4af37"
+        text_size 50
 
     label title
 
@@ -530,7 +538,9 @@ style game_menu_label:
 
 style game_menu_label_text:
     size 75
+    font "fonts/Flanker_Griffo_Italic_Bold.otf"
     color gui.accent_color
+    ypos 125
     yalign 0.5
 
 style return_button:
@@ -592,9 +602,7 @@ screen save():
 
 
 screen load():
-
     tag menu
-
     use file_slots(_("Загрузить"))
 
 
@@ -643,7 +651,7 @@ screen file_slots(title):
 
                         add FileScreenshot(slot) xalign 0.5
 
-                        text FileTime(slot, format=_("{#file_time}%A, %d %B %Y, %H:%M"), empty=_("Пустой слот")):
+                        text FileTime(slot, format=_("{#file_time}%A, %d %B %Y, %H:%M"), empty=_("Пустой слот")) font "fonts/Flanker_Griffo_Italic_Bold.otf" color "#181616" hover_color "#d4af37" yoffset 20 size 24:
                             style "slot_time_text"
 
                         text FileSaveName(slot):
@@ -701,6 +709,7 @@ style slot_time_text is slot_button_text
 style slot_name_text is slot_button_text
 
 style page_label:
+    font "fonts/Flanker_Griffo_Italic_Bold.otf"
     xpadding 75
     ypadding 5
     xalign 0.5
@@ -715,12 +724,16 @@ style page_button:
 
 style page_button_text:
     properties gui.text_properties("page_button")
+    color "#190e06"          # Темно-коричневый
+    hover_color "#d4af37"    # Золотистый при наведении
 
 style slot_button:
     properties gui.button_properties("slot_button")
 
 style slot_button_text:
     properties gui.text_properties("slot_button")
+    color "#3b2313"          # Твой коричневый цвет
+    hover_color "#d4af37"    # Золотой при наведении
 
 
 ## Экран настроек ##############################################################
@@ -842,6 +855,7 @@ style pref_label:
 
 style pref_label_text:
     yalign 1.0
+    color "#3b2313"               # Обычный цвет
 
 style pref_vbox:
     xsize 338
@@ -854,7 +868,10 @@ style radio_button:
     foreground "gui/button/radio_[prefix_]foreground.png"
 
 style radio_button_text:
-    properties gui.text_properties("radio_button")
+    properties gui.button_text_properties("radio_button")
+    color "#3b2313"               # Обычный цвет
+    hover_color "#513e00"         # При наведении
+    selected_color "#010000"      # Цвет выбранного пункта
 
 style check_vbox:
     spacing gui.pref_button_spacing
@@ -865,6 +882,9 @@ style check_button:
 
 style check_button_text:
     properties gui.text_properties("check_button")
+    color "#3b2313"               # Обычный цвет
+    hover_color "#513e00"         # При наведении
+    selected_color "#010000"      # Цвет выбранного пункта
 
 style slider_slider:
     xsize 525
@@ -993,11 +1013,11 @@ screen help():
 
             hbox:
 
-                textbutton _("Клавиатура") action SetScreenVariable("device", "keyboard")
-                textbutton _("Мышь") action SetScreenVariable("device", "mouse")
+                textbutton _("Клавиатура") action SetScreenVariable("device", "keyboard") text_idle_color "#181616cc" text_hover_color "#d4af37" text_selected_color "#fdfcfb" text_font "Flanker_Griffo_Italic_Bold.otf"
+                textbutton _("Мышь") action SetScreenVariable("device", "mouse") text_idle_color "#181616cc" text_hover_color "#d4af37" text_selected_color "#fdfcfb" text_font "Flanker_Griffo_Italic_Bold.otf"
 
                 if GamepadExists():
-                    textbutton _("Геймпад") action SetScreenVariable("device", "gamepad")
+                    textbutton _("Геймпад") action SetScreenVariable("device", "gamepad") text_idle_color "#181616cc" text_hover_color "#d4af37" text_selected_color "#fdfcfb" text_font "Flanker_Griffo_Italic_Bold.otf"
 
             if device == "keyboard":
                 use keyboard_help
@@ -1107,7 +1127,7 @@ screen gamepad_help():
         label _("Y/Верхняя кнопка")
         text _("Скрывает интерфейс пользователя.")
 
-    textbutton _("Калибровка") action GamepadCalibrate()
+    textbutton _("Калибровка") action GamepadCalibrate() text_color "#181616cc" text_hover_color "#d4af37" text_font "Flanker_Griffo_Italic_Bold.otf"
 
 
 style help_button is gui_button
@@ -1158,7 +1178,7 @@ screen confirm(message, yes_action, no_action):
     add "gui/overlay/confirm.png"
 
     frame:
-
+        xsize 700
         vbox:
             xalign .5
             yalign .5
