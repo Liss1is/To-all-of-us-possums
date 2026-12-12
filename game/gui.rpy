@@ -1,4 +1,4 @@
-﻿################################################################################
+################################################################################
 ## Инициализация
 ################################################################################
 
@@ -26,7 +26,7 @@ define config.check_conflicting_properties = True
 ## Цвета текста в интерфейсе.
 
 ## Акцентный цвет используется в заголовках и подчёркнутых текстах.
-define gui.accent_color = '#00cc99'
+define gui.accent_color = '#3b2313'
 
 ## Цвет, используемый в текстовой кнопке, когда она не выбрана и не наведена.
 define gui.idle_color = '#888888'
@@ -54,18 +54,20 @@ define gui.hover_muted_color = '#007a5b'
 ## Цвета, используемые в тексте диалогов и выборов.
 define gui.text_color = '#ffffff'
 define gui.interface_text_color = '#ffffff'
+define gui.dialogue_text_color = '#A69B8E'
+define gui.label_text_font = "fonts/Flanker_Griffo_Italic_Bold.otf"
 
 
 ## Шрифты и их размеры #########################################################
 
 ## Шрифт, используемый внутриигровым текстом.
-define gui.text_font = "DejaVuSans.ttf"
+define gui.text_font = "fonts/Flanker_Griffo_Italic.otf"
 
 ## Шрифт, используемый именами персонажей.
-define gui.name_text_font = "DejaVuSans.ttf"
+define gui.name_text_font = "fonts/Flanker_Griffo_Italic.otf"
 
 ## Шрифт, используемый текстом вне игры.
-define gui.interface_text_font = "DejaVuSans.ttf"
+define gui.interface_text_font = "fonts/Flanker_Griffo_Italic.otf"
 
 ## Размер нормального текста диалога.
 define gui.text_size = 33
@@ -108,7 +110,7 @@ define gui.textbox_yalign = 1.0
 ## Местоположение имени говорящего персонажа по отношению к текстовому окну.
 ## Это могут быть целые значения в пикселях слева и сверху от начала окна или
 ## процентное отношение, например, 0.5 для центрирования.
-define gui.name_xpos = 300
+define gui.name_xpos = 400
 define gui.name_ypos = 25
 
 ## Горизонтальное выравнивание имени персонажа. Это может быть 0.0 для
@@ -133,7 +135,7 @@ define gui.namebox_tile = False
 ## Размещение диалога по отношению к текстовому окну. Это могут быть целые
 ## значения в пикселях слева и сверху от текстового окна или процентное
 ## отношение, например, 0.5 для центрирования.
-define gui.dialogue_xpos = 300
+define gui.dialogue_xpos = 400
 define gui.dialogue_ypos = 100
 
 ## Максимальная ширина текста диалога в пикселях.
@@ -233,7 +235,7 @@ define gui.slot_button_height = 309
 define gui.slot_button_borders = Borders(15, 15, 15, 15)
 define gui.slot_button_text_size = 21
 define gui.slot_button_text_xalign = 0.5
-define gui.slot_button_text_idle_color = gui.idle_small_color
+define gui.slot_button_text_idle_color = "#3b2313"
 define gui.slot_button_text_selected_idle_color = gui.selected_color
 define gui.slot_button_text_selected_hover_color = gui.hover_color
 
