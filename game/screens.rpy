@@ -431,6 +431,11 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
     frame:
         style "game_menu_outer_frame"
 
+        if main_menu:
+            background "gui/overlay/main_load_bg.png"
+        else:
+            background "gui/overlay/game_menu.png"
+
         hbox:
 
             ## Резервирует пространство для навигации.
